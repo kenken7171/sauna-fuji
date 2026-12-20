@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 980" width="760" height="980" role="img"
+     aria-label="古文書『鎮火次第』挿図。三方の座を結ぶ三角形と、真中から頂を経て霊の座に至る中線が一対二に分けられている図">
+  <title>鎮火次第 挿図 ── 三方の座と要</title>
+  <desc>火の座（南）・水の座（東北）・霊の座（西北）を結ぶ三角形。底辺の真中から向かいの霊の座へ至る線上に頂（要）があり、真中から頂までが一、頂から霊の座までが二の比になっている。</desc>
+
+  <defs>
+    <!-- 和紙の繊維 -->
+    <filter id="washi" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix"
+        values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.26  0 0 0 0.09 0"/>
+    </filter>
+    <!-- 繊維の筋 -->
+    <filter id="fiber" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.5" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix"
+        values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 0.07 0"/>
+    </filter>
+    <!-- 墨のにじみ -->
+    <filter id="sumi" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="mushi" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#4a3a22"/>
+      <stop offset="62%" stop-color="#6b5736"/>
+      <stop offset="100%" stop-color="#b8a47c" stop-opacity="0.55"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="50%" cy="42%" r="78%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4a3a1e" stop-opacity="0.20"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    .mincho { font-family: "Hiragino Mincho ProN","Yu Mincho",YuMincho,"MS Mincho","Noto Serif JP",serif; }
+    .sumi   { fill: #2a2118; }
+    .usu    { fill: #5d4f3a; }
+    .ln     { stroke: #2a2118; fill: none; stroke-linecap: round; }
+    .ln-usu { stroke: #6a5a42; fill: none; stroke-linecap: round; }
+  </style>
+
+  <!-- ===== 紙 ===== -->
+  <rect width="760" height="980" fill="#e3d6b4"/>
+  <rect width="760" height="980" filter="url(#washi)"/>
+  <rect width="760" height="980" filter="url(#fiber)"/>
+  <rect width="760" height="980" fill="url(#shade)"/>
+
+  <!-- 枠（内枠の墨罫） -->
+  <rect x="34" y="34" width="692" height="912" class="ln" stroke-width="2.2" opacity="0.72" filter="url(#sumi)"/>
+  <rect x="44" y="44" width="672" height="892" class="ln-usu" stroke-width="0.9" opacity="0.5"/>
+
+  <!-- 虫食い -->
+  <g opacity="0.9">
+    <ellipse cx="97"  cy="289" rx="7.5" ry="5.5" fill="url(#mushi)" transform="rotate(-18 97 289)"/>
+    <ellipse cx="104" cy="301" rx="3.6" ry="2.8" fill="url(#mushi)"/>
+    <ellipse cx="664" cy="742" rx="9"   ry="6"   fill="url(#mushi)" transform="rotate(24 664 742)"/>
+    <ellipse cx="652" cy="756" rx="4"   ry="3.2" fill="url(#mushi)"/>
+    <ellipse cx="300" cy="905" rx="5.5" ry="4"   fill="url(#mushi)" transform="rotate(8 300 905)"/>
+    <ellipse cx="588" cy="128" rx="4.6" ry="3.4" fill="url(#mushi)" transform="rotate(-30 588 128)"/>
+  </g>
+
+  <!-- ===== 題（右端・縦書き） ===== -->
+  <g class="mincho sumi" text-anchor="middle" filter="url(#sumi)">
+    <text x="684" y="112" font-size="34" letter-spacing="2">鎮</text>
+    <text x="684" y="152" font-size="34">火</text>
+    <text x="684" y="192" font-size="34">次</text>
+    <text x="684" y="232" font-size="34">第</text>
+    <text x="684" y="292" font-size="24" class="usu">挿</text>
+    <text x="684" y="322" font-size="24" class="usu">図</text>
+  </g>
+
+  <!-- ===== 方位 ===== -->
+  <g class="mincho" opacity="0.8">
+    <circle cx="108" cy="862" r="30" class="ln-usu" stroke-width="1.1"/>
+    <path d="M108 838 L108 886" class="ln-usu" stroke-width="1"/>
+    <path d="M84 862 L132 862" class="ln-usu" stroke-width="1"/>
+    <path d="M108 832 L103 846 L113 846 Z" fill="#2a2118"/>
+    <text x="108" y="827" font-size="15" class="sumi" text-anchor="middle">北</text>
+  </g>
+
+  <!-- ===== 三角形 ===== -->
+  <g filter="url(#sumi)">
+    <!-- 三辺 -->
+    <path d="M210 200 L580 330 L390 760 Z" class="ln" stroke-width="3"/>
+    <!-- 他の二本の中線（淡く） -->
+    <path d="M390 760 L395 265" class="ln-usu" stroke-width="1" stroke-dasharray="7 7" opacity="0.6"/>
+    <path d="M580 330 L300 480" class="ln-usu" stroke-width="1" stroke-dasharray="7 7" opacity="0.6"/>
+    <!-- 中線 真中→霊の座（太く） -->
+    <path d="M485 545 L210 200" class="ln" stroke-width="3.6"/>
+  </g>
+
+  <!-- ===== 三等分の目盛り（中線に直交） ===== -->
+  <g class="ln" stroke-width="2.2" filter="url(#sumi)">
+    <path d="M476.6 551.7 L493.4 538.3"/>   <!-- 真中 -->
+    <path d="M384.9 436.7 L401.7 423.3"/>   <!-- 頂 -->
+    <path d="M293.3 321.7 L310.0 308.3"/>   <!-- 二の中ほど -->
+    <path d="M201.6 206.7 L218.4 193.3"/>   <!-- 霊の座 -->
+  </g>
+
+  <!-- ===== 一 と 二 の括り ===== -->
+  <g filter="url(#sumi)">
+    <!-- 一：真中→頂 -->
+    <path d="M512.6 528.1 L517.8 518.8 L426.1 403.8 L420.9 413.1" class="ln" stroke-width="1.8"/>
+    <!-- 二：頂→霊の座 -->
+    <path d="M420.9 413.1 L426.1 403.8 L242.8 173.8 L237.6 183.1" class="ln" stroke-width="1.8"/>
+  </g>
+  <g class="mincho sumi" text-anchor="middle" filter="url(#sumi)">
+    <text x="492" y="455" font-size="40">一</text>
+    <text x="354" y="283" font-size="40">二</text>
+  </g>
+
+  <!-- ===== 点と注記 ===== -->
+  <g filter="url(#sumi)">
+    <!-- 霊の座 -->
+    <path d="M210 182 L223 206 L197 206 Z" fill="#2a2118"/>
+    <!-- 水の座 -->
+    <path d="M580 312 L593 336 L567 336 Z" fill="#2a2118"/>
+    <!-- 火の座 -->
+    <path d="M390 742 L403 766 L377 766 Z" fill="#2a2118"/>
+    <!-- 真中（＋） -->
+    <path d="M485 530 L485 560 M470 545 L500 545" class="ln" stroke-width="2.6"/>
+    <!-- 頂（◎） -->
+    <circle cx="393.33" cy="430" r="15" class="ln" stroke-width="2.6"/>
+    <circle cx="393.33" cy="430" r="6"  fill="#2a2118"/>
+  </g>
+
+  <g class="mincho sumi">
+    <text x="210" y="166" font-size="23" text-anchor="middle">霊の座</text>
+    <text x="210" y="146" font-size="15" text-anchor="middle" class="usu">西北</text>
+
+    <text x="616" y="320" font-size="23">水の座</text>
+    <text x="616" y="300" font-size="15" class="usu">東北</text>
+
+    <text x="390" y="796" font-size="23" text-anchor="middle">火の座</text>
+    <text x="390" y="817" font-size="15" text-anchor="middle" class="usu">南</text>
+
+    <text x="512" y="588" font-size="21">真中</text>
+    <text x="512" y="610" font-size="14" class="usu">（二つの座の中）</text>
+
+    <text x="258" y="436" font-size="25" text-anchor="end">頂</text>
+    <text x="258" y="460" font-size="16" text-anchor="end" class="usu">これ要なり</text>
+  </g>
+
+  <!-- ===== 本文（下部） ===== -->
+  <g class="mincho sumi">
+    <path d="M78 848 L560 848" class="ln-usu" stroke-width="0.9" opacity="0.45"/>
+    <text x="78" y="884" font-size="21">三つの宮を結び、その中に火口を置くべし。</text>
+    <text x="78" y="914" font-size="21">真中より要へ 一、要より向かひの座へ 二。</text>
+    <text x="560" y="914" font-size="14" class="usu" text-anchor="end">此図、寸尺に非ず</text>
+  </g>
+</svg>
