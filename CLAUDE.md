@@ -24,7 +24,7 @@ CoC 第7版／KP1人＋PL3〜4人／最大6時間／二泊三日のクローズ�
 ├── scenario/                    ★ ここが唯一の正。手で編集する
 │   ├── 00_overview.md               PL公開：スペック／時間配分／推奨技能／注意書き
 │   ├── 01_kp_guide/                 KP専用（PLに見せない）
-│   │   ├── 01_truth_and_timeline.md     あらすじ・三本の柱・真相・時系列
+│   │   ├── 01_truth_and_timeline.md     あらすじ・四本の柱・真相・時系列
 │   │   ├── 02_system_miirare.md         専用ルール【魅入られ度】
 │   │   ├── 03_map_gimmick_guide.md      作図ギミックの幾何とヒント22発
 │   │   ├── 04_flowcharts.md             Mermaidフロー図5点
