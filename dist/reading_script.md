@@ -156,7 +156,7 @@
 >
 > **山が、こちらを見ている気がする。**
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L110 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L113 ほか</sub>
 
 
 ## 1-6　★ 一度だけの警告 ＋ 知覚ボーナスの開示 ★
@@ -179,7 +179,7 @@
 > 　正気度も 1D3 戻ります。耐久力も 1 点。
 > 　……さて。何セット、入りますか？」
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L137 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L140 ほか</sub>
 
 
 ## 1-7　山田のセリフ（一日目）
@@ -203,7 +203,7 @@
 
 > 「水風呂11度。伏流水の掛け流し。贅沢すぎるでしょ」
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L170 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L173 ほか</sub>
 
 
 ## 1-8　★ 山田の『サウナの三角形』 ★
@@ -235,7 +235,7 @@
 >
 > 「……いま、ちょうど真ん中にいる」
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L182 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L185 ほか</sub>
 
 
 ## 1-9　管理人・隣棟について
@@ -274,7 +274,7 @@
 > 目が合う——と思ったが、合わない。
 > 彼の目は、君の後ろの山を見ている。
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L232 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L235 ほか</sub>
 
 
 
@@ -613,7 +613,7 @@
 
 > 「あと十秒ー！」
 >
-> 山田がスマホを掲げている。電波はないが、時計は合っている。
+> 山田がスマホを掲げている。アンテナは一本だが、時計は合っている。
 >
 > 五、四、三、二、一。
 >
@@ -1189,7 +1189,7 @@
 >
 > 二度。
 
-<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L968 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L980 ほか</sub>
 
 
 ## 5-13　★ 作図が完成したとき ★
@@ -1231,7 +1231,7 @@
 > 三百十九年、誰も確かめに行かなかった場所に、
 > いま、裸足の足跡が向かっている。
 
-<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L921 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L933 ほか</sub>
 
 
 ## 5-14　★ 行き先の決定（ラジオ） ★
@@ -1269,7 +1269,7 @@
 >
 > **あと一時間二十五分。**
 
-<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L1095 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L1108 ほか</sub>
 
 
 
@@ -1323,7 +1323,7 @@
 >
 > 二度。
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L48 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L52 ほか</sub>
 
 
 ## 6-2　樹海の移動
@@ -1366,7 +1366,7 @@
 > 見えないのに、分かる。
 > 右の頬が、少し温かい。
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L117 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L121 ほか</sub>
 
 
 ## 6-3　（任意）宮司の遺体 ── 無人版のみ
@@ -1390,7 +1390,7 @@
 >
 > 三百年、誰も確かめに行かなかった場所へ。
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L174 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L178 ほか</sub>
 
 
 ## 6-4　二鷹
@@ -1426,9 +1426,9 @@
 >
 > 夢で見た。
 >
-> 二日前の夜に、見た。
+> ゆうべ、眠ったときに見た。
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L199 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L203 ほか</sub>
 
 
 ## 6-5　★ 奥宮に到着 ★
@@ -1534,7 +1534,7 @@
 >
 > **06:30。**
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L270 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L274 ほか</sub>
 
 
 ## 6-6　教祖の歓迎 ★
@@ -1649,7 +1649,7 @@
 >
 > 湯気を上げながら、雪を蹴って、**無言で。**
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L390 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L394 ほか</sub>
 
 
 ## 6-10　★ 露頭の三層の文字に気づく ★
@@ -1688,7 +1688,7 @@
 >
 > **この岩を砕けば、押さえも無くなる。**
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L493 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L497 ほか</sub>
 
 
 ## 6-11　露頭を砕こうとしたとき
@@ -1711,7 +1711,7 @@
 > 　濡れているだろう。あれが押さえているんだ。三百十九年。
 > 　岩ごと割ったら、**どうなるか分かるか**」
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L531 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L535 ほか</sub>
 
 
 ## 6-12　★★ 【招き】 ★
@@ -1751,7 +1751,7 @@
 > 「君は、こちら側だよ。
 > 　もう、ずっと前から」
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L586 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L590 ほか</sub>
 
 
 ## 6-13　★ 数値の公開（KPのセリフ） ★
@@ -1767,7 +1767,7 @@
 > 　——ただし、**君はこの三日間で11点ぶん、山を取り込んでいます。**
 > 　**目標値から −25% して振ってください**」
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L616 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L620 ほか</sub>
 
 
 ## 6-14　（安全弁）山田との思い出 ★
@@ -1851,7 +1851,7 @@
 >
 > **戦闘開始。**
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L667 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L671 ほか</sub>
 
 
 ## 6-16　山田のセリフ（奥宮）
@@ -1934,7 +1934,7 @@
 >
 > ぱん。
 
-<sub>出典：`scenario/03_chapters/05_climax.md` L998 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L1002 ほか</sub>
 
 
 
@@ -2513,7 +2513,7 @@
 >
 > 君は、それを見ながら思い出している。
 >
-> あの朝、ハンマーを振り下ろしたときの音を。
+> あの朝、斧を振り下ろしたときの音を。
 > 黒い岩が割れて、中から白い湯気が出てきたことを。
 >
 > 三層あった文字の、いちばん下の層。
@@ -2525,7 +2525,7 @@
 >
 > ただ、押さえも、もう無い。
 
-<sub>出典：`scenario/03_chapters/06_ending.md` L593 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L598 ほか</sub>
 
 
 ## 7-12　後日談（全エンディング共通・任意） ★
@@ -2555,7 +2555,7 @@
 >
 > 胸の中が、ほんの少し、熱くなった。
 
-<sub>出典：`scenario/03_chapters/06_ending.md` L629 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L634 ほか</sub>
 
 
 
@@ -2635,7 +2635,7 @@
 >
 > 一つも。
 
-<sub>出典：`scenario/03_chapters/06_ending.md` L705 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L710 ほか</sub>
 
 
 ## 8-2　エピローグ追加（犠牲エンドの場合）
@@ -2660,7 +2660,7 @@
 >
 > 初めて、心から嬉しそうな顔をした。
 
-<sub>出典：`scenario/03_chapters/06_ending.md` L785 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L790 ほか</sub>
 
 
 ## 8-3　エピローグ（阻止失敗時）
@@ -2712,7 +2712,7 @@
 > 数は、まだ増えていく。
 > 全国で、同じ朝を迎えた人々のぶんだけ。
 
-<sub>出典：`scenario/03_chapters/06_ending.md` L807 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L812 ほか</sub>
 
 
 ## 8-4　後日談への接続（任意）
@@ -2732,7 +2732,7 @@
 >
 > 愛想笑いをしない人だった。
 
-<sub>出典：`scenario/03_chapters/06_ending.md` L857 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L862 ほか</sub>
 
 
 ---
