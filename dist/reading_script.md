@@ -3,10 +3,10 @@
 [← README](../README.md) | [← 04 フロー図](04_flowcharts.md)
 
 **卓中にこれ一本を開いて、上から読んでいけば進行できる。**
-`01_Scenario_Flow/` と `02_Data_and_Handouts/npcs_and_monsters.md` に散っている
+`scenario/03_chapters/` と `scenario/02_characters.md` に散っている
 読み上げテキストとNPCの必須セリフを、**原文のまま**時系列に並べ直したもの。
 
-> **これは生成物である。** 文面を直すときは元ファイル（`01_Scenario_Flow/` など）を編集し、
+> **これは生成物である。** 文面を直すときは元ファイル（`scenario/03_chapters/` など）を編集し、
 > `python3 scripts/build_reading_script.py` で再生成すること。
 
 ## 記号
@@ -23,7 +23,7 @@
 | 卓の前に手元へ | |
 |---|---|
 | [非開示トラッキングシート](02_system_miirare.md#8-非開示トラッキングシートkp用セッション中は隠す) | 【魅入られ度】を黙って記録する |
-| [配布用PNG 9枚](../02_Data_and_Handouts/handouts_images/) | HO-01〜08（HO-04は別途作成） |
+| [配布用PNG 9枚](../scenario/assets/handouts/) | HO-01〜08（HO-04は[maps/](../scenario/assets/maps/)） |
 | [04 フロー図](04_flowcharts.md) | いまどこにいるかの確認用 |
 
 > **【魅入られ度】は非開示。** 数値もルールの存在も、[6-12 の【招き】](#)まで一切言わない。
@@ -68,7 +68,7 @@
 > 「二泊だよ、二泊！　元日の朝までフルで使えるからね。
 > 　今夜と明日の夜、好きなだけ入って、明日は年越しサウナ。完璧な計画だと思わない？」
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L43 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L12 ほか</sub>
 
 
 ## 1-2　管理人の第一声
@@ -86,7 +86,7 @@
 
 > 「サウナ小屋の鍵は開いてます。水風呂は夜も止めません。好きに使ってください」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L277 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L277 ほか</sub>
 
 
 ## 1-3　山田の出迎え
@@ -105,7 +105,7 @@
 > 「二泊だよ、二泊！　元日の朝までフルで使えるからね。
 > 　今日と明日は好きなだけ入って、大晦日は年越しサウナ。完璧な計画だと思わない？」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L68 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L68 ほか</sub>
 
 
 ## 1-4　★ 管理人の伏線『良い薪』 ★
@@ -121,7 +121,7 @@
 >
 > 「それまでは近場の雑木でしたから。……お客さんの入りも変わりましたよ」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L283 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L283 ほか</sub>
 
 
 ## 1-5　一セット目 ★
@@ -156,7 +156,7 @@
 >
 > **山が、こちらを見ている気がする。**
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L139 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L110 ほか</sub>
 
 
 ## 1-6　★ 一度だけの警告 ＋ 知覚ボーナスの開示 ★
@@ -168,7 +168,6 @@
 
 **● ［KP（地の文として）］**
 
-> KPのセリフ（地の文として）：
 > 「——言っておきます。
 > 　**このサウナは、入るたびに、何かに魅入られていく感覚があります。**
 > 　気持ちがいい。確かに気持ちがいい。それはそれとして、何かに近づいている感覚がある。
@@ -180,7 +179,7 @@
 > 　正気度も 1D3 戻ります。耐久力も 1 点。
 > 　……さて。何セット、入りますか？」
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L164 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L137 ほか</sub>
 
 
 ## 1-7　山田のセリフ（一日目）
@@ -204,7 +203,7 @@
 
 > 「水風呂11度。伏流水の掛け流し。贅沢すぎるでしょ」
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L199 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L170 ほか</sub>
 
 
 ## 1-8　★ 山田の『サウナの三角形』 ★
@@ -236,7 +235,7 @@
 >
 > 「……いま、ちょうど真ん中にいる」
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L211 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L182 ほか</sub>
 
 
 ## 1-9　管理人・隣棟について
@@ -251,7 +250,7 @@
 > 「隣は連泊のお客さんですよ。もう四日目かな。
 > 　……**熱心な方で**」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L295 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L295 ほか</sub>
 
 
 ## 1-10　★ 隣棟の客との遭遇 ★
@@ -275,7 +274,7 @@
 > 目が合う——と思ったが、合わない。
 > 彼の目は、君の後ろの山を見ている。
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L259 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L232 ほか</sub>
 
 
 
@@ -335,7 +334,7 @@
 >
 > 窓の外は、まだ晴れていた。
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L333 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L54 ほか</sub>
 
 
 ## 2-2　郷土資料館に寄った場合 ★
@@ -372,7 +371,7 @@
 >
 > 「……おれ、外で待ってていい？」
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L394 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L115 ほか</sub>
 
 
 ## 2-3　里宮に寄った場合
@@ -415,7 +414,7 @@
 > 「湖の方のコテージですか。……ああ。……気をつけてね」
 > （それ以上は言わない。訊き返しても「いや、寒いですからね」と笑う）
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L479 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L202 ほか</sub>
 
 
 ## 2-4　樹海に寄った場合
@@ -444,7 +443,7 @@
 >
 > その手前の空を、鳥が一羽——いや、二羽、横切った。
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L521 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L244 ほか</sub>
 
 
 ## 2-5　★ 夕方 ── 降雪開始と山田の高熱 ★
@@ -472,7 +471,7 @@
 >
 > 合っている。
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L549 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L275 ほか</sub>
 
 
 ## 2-6　大晦日の夜 ★
@@ -499,7 +498,7 @@
 >
 > ——**逆向きに。**
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L602 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L331 ほか</sub>
 
 
 ## 2-7　管理人・12分計について
@@ -517,7 +516,7 @@
 >
 > （直す気配はない。それ以上何も言わない）
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L304 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L304 ほか</sub>
 
 
 ## 2-8　★ ヴィヒタ解禁 ★
@@ -541,7 +540,7 @@
 >
 > 「使ってみて。絶対いいから」
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L657 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L386 ほか</sub>
 
 
 ## 2-9　山田のセリフ（二日目・大晦日） ★
@@ -604,9 +603,8 @@
 > 「入ろうよ。……入らないの？
 > 　……そっか」
 >
-> （この寂しそうな顔が、エンディングで効く）
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L127 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L127 ほか</sub>
 
 
 ## 2-10　年越し
@@ -637,7 +635,7 @@
 >
 > 「……おれは起きてる。寝ないから、たぶん」
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L706 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L437 ほか</sub>
 
 
 
@@ -702,7 +700,7 @@
 >
 > **胸の中が、熱い。**
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L739 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L15 ほか</sub>
 
 
 ## 3-2　★ 一人目の「茄子」 ★
@@ -741,7 +739,7 @@
 >
 > 湯気の向こうで、雪が降り続けている。
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L800 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L79 ほか</sub>
 
 
 ## 3-3　★ 鍵とバインダーが戻る ★
@@ -769,7 +767,7 @@
 >
 > 足音が、しなかった。
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L847 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L126 ほか</sub>
 
 
 ## 3-4　孤立の確定 ★
@@ -806,7 +804,7 @@
 >
 > 額に触れると、**火傷しそうだった。**
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L883 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L165 ほか</sub>
 
 
 ## 3-5　山田のセリフ（うわ言）
@@ -838,7 +836,7 @@
 > 「聞いてよ。伝票の住所と、水のラベルの住所さ。
 > 　富士山ごしに、ちょうど反対なんだよ。おもしろくない？」
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L920 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L202 ほか</sub>
 
 
 ## 3-6　★★ 山田のうわ言（必須） ★
@@ -872,7 +870,7 @@
 >
 > 目は開かなかった。
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L936 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L218 ほか</sub>
 
 
 ## 3-7　このパートの終わりに必ず伝えること ★
@@ -887,7 +885,7 @@
 > 「君たちは二晩、同じ薪の煙を吸って、同じ水に浸かっていました。
 > 　山田より少ないだけです」
 
-<sub>出典：`01_Scenario_Flow/01_intro.md` L997 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L279 ほか</sub>
 
 
 
@@ -924,7 +922,7 @@
 > 蓋は開いている。中身は、乾いた葉の束。
 > 昨日、山田が振り回していた、あれだ。
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L89 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L377 ほか</sub>
 
 
 ## 5-2　拠点B　機械室
@@ -950,7 +948,7 @@
 >
 > ポンプは止まっている。
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L150 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L441 ほか</sub>
 
 
 ## 5-3　拠点D　里宮（初訪問）
@@ -976,7 +974,7 @@
 >
 > 社務所の窓に、明かりがある。
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L235 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L532 ほか</sub>
 
 
 ## 5-4　拠点D　里宮（12/30に訪問済み）
@@ -998,7 +996,7 @@
 >
 > 「入りなさい。寒い。……お茶はぬるいよ」
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L251 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L548 ほか</sub>
 
 
 ## 5-5　宮司の証言（奥宮について） ★
@@ -1017,7 +1015,7 @@
 > 「場所は書き残しとらんのです。**書いてはならんことになっとる。**
 > 　……ただ、三つで囲んで、真ん中を押さえる。それだけは聞いとります」
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L274 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L571 ほか</sub>
 
 
 ## 5-6　宮司の私見（文献には無い）
@@ -1037,7 +1035,7 @@
 > 「……ただ、ここ二、三年でしょうか。
 > 　妙に、あの水が売れとるのが、気に入らんのです」
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L324 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L621 ほか</sub>
 
 
 ## 5-7　★ 宮司・鎮めの作法 ★
@@ -1045,7 +1043,7 @@
 | | |
 |---|---|
 | **タイミング** | 1/1 ／ 里宮 |
-| **直後の処理** | **判定不要で渡す**。手順は**「器を下ろす」「清き水（雪）を注ぐ」の二手だけ**。<br>これが無くても[教祖の無力化＋山田の救出](../01_Scenario_Flow/03_climax.md#勝利条件--これだけ覚えればよい)で阻止できる（**封印修復のボーナスが乗らないだけ**） |
+| **直後の処理** | **判定不要で渡す**。手順は**「器を下ろす」「清き水（雪）を注ぐ」の二手だけ**。<br>これが無くても[教祖の無力化＋山田の救出](../scenario/03_chapters/05_climax.md#勝利条件--これだけ覚えればよい)で阻止できる（**封印修復のボーナスが乗らないだけ**） |
 | **配布** | **HO-03** |
 
 **● ［宮司］**
@@ -1058,17 +1056,7 @@
 > 「難しいことは何も要らん。**水は、そこらの雪で構わんのです。**
 > 　富士の水だけは使ってはいけません。あれは、火の側の水だから」
 
-**● ［宮司］**
-
-> 宮司のセリフ：
->
-> 「器を、まず下ろすことです。乗ったままでは、火は鎮まりません。
-> 　下ろしたら、**清き水をかける。** ……それだけですよ」
->
-> 「難しいことは何も要らん。**水は、そこらの雪で構わんのです。**
-> 　富士の水だけは使ってはいけません。あれは、火の側の水だから」
-
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L373 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L670 ほか</sub>
 
 
 ## 5-8　旧参道の入口
@@ -1091,7 +1079,7 @@
 > どちらも、同じ方向へ消えている。
 > その先には、何も見えない。黒い木と、白い雪だけだ。
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L342 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L639 ほか</sub>
 
 
 ## 5-9　拠点E　談話室の冊子 ★
@@ -1115,7 +1103,7 @@
 > 三日間、ここにあった。
 > 誰も開かなかった。
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L430 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L730 ほか</sub>
 
 
 ## 5-10　（滞在パート中に冊子を読まれた場合）
@@ -1134,7 +1122,7 @@
 > 「え、まじ？　じゃあ三百年前の人も、元旦に富士山見てたんだ。
 > 　……いいね。おれたちと同じだ」
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L517 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L817 ほか</sub>
 
 
 ## 5-11　地図について最初に伝えること ★
@@ -1157,7 +1145,7 @@
 >
 > 　**額から外して床に広げられます。ペンはダイニングにあります。**」
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L534 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L837 ほか</sub>
 
 
 ## 5-12　★ 山田の失踪 ★
@@ -1206,7 +1194,7 @@
 >
 > 二度。
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L648 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L954 ほか</sub>
 
 
 ## 5-13　★ 作図が完成したとき ★
@@ -1248,7 +1236,7 @@
 > 三百十九年、誰も確かめに行かなかった場所に、
 > いま、裸足の足跡が向かっている。
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L604 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L907 ほか</sub>
 
 
 ## 5-14　★ 行き先の決定（ラジオ） ★
@@ -1286,7 +1274,7 @@
 >
 > **あと一時間二十五分。**
 
-<sub>出典：`01_Scenario_Flow/02_investigation.md` L725 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L1031 ほか</sub>
 
 
 
@@ -1340,7 +1328,7 @@
 >
 > 二度。
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L48 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L48 ほか</sub>
 
 
 ## 6-2　樹海の移動
@@ -1383,7 +1371,7 @@
 > 見えないのに、分かる。
 > 右の頬が、少し温かい。
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L114 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L117 ほか</sub>
 
 
 ## 6-3　（任意）宮司の遺体 ── 無人版のみ
@@ -1407,7 +1395,7 @@
 >
 > 三百年、誰も確かめに行かなかった場所へ。
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L171 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L174 ほか</sub>
 
 
 ## 6-4　二鷹
@@ -1445,7 +1433,7 @@
 >
 > 二日前の夜に、見た。
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L193 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L199 ほか</sub>
 
 
 ## 6-5　★ 奥宮に到着 ★
@@ -1551,7 +1539,7 @@
 >
 > **06:30。**
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L261 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L270 ほか</sub>
 
 
 ## 6-6　教祖の歓迎 ★
@@ -1571,7 +1559,7 @@
 > 　**たいしたものだ。** 私は十二年かかった。
 > 　三百十九年、誰も辿り着けなかったんだよ、ここには」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L510 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L510 ほか</sub>
 
 
 ## 6-7　教祖・1707年について ★
@@ -1603,7 +1591,7 @@
 > 　新しい暦で言えば——**元旦**だね。
 > 　だから今日なんだ。三百十九年前の、続きなんだよ」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L518 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L518 ほか</sub>
 
 
 ## 6-8　教祖・現代について ★
@@ -1639,7 +1627,7 @@
 > 「君たちも、もう半分こちら側だ。薪の煙を吸い、あの水に浸かった。
 > 　なら君たちも参列者だよ。見ていけばいい。山が応えるところを」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L534 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L534 ほか</sub>
 
 
 ## 6-9　★★ 防衛ラインを越えた瞬間（信者の一斉攻撃） ★
@@ -1666,7 +1654,7 @@
 >
 > 湯気を上げながら、雪を蹴って、**無言で。**
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L381 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L390 ほか</sub>
 
 
 ## 6-10　★ 露頭の三層の文字に気づく ★
@@ -1705,7 +1693,7 @@
 >
 > **この岩を砕けば、押さえも無くなる。**
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L484 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L493 ほか</sub>
 
 
 ## 6-11　露頭を砕こうとしたとき
@@ -1728,7 +1716,7 @@
 > 　濡れているだろう。あれが押さえているんだ。三百十九年。
 > 　岩ごと割ったら、**どうなるか分かるか**」
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L522 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L531 ほか</sub>
 
 
 ## 6-12　★★ 【招き】 ★
@@ -1768,7 +1756,7 @@
 > 「君は、こちら側だよ。
 > 　もう、ずっと前から」
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L574 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L586 ほか</sub>
 
 
 ## 6-13　★ 数値の公開（KPのセリフ） ★
@@ -1784,7 +1772,7 @@
 > 　——ただし、**君はこの三日間で11点ぶん、山を取り込んでいます。**
 > 　**目標値から −25% して振ってください**」
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L604 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L616 ほか</sub>
 
 
 ## 6-14　（安全弁）山田との思い出 ★
@@ -1811,7 +1799,7 @@
 >
 > **あいつと入ったことだ。**
 
-<sub>出典：`00_KP_Guide/02_system_miirare.md` L355 ほか</sub>
+<sub>出典：`scenario/01_kp_guide/02_system_miirare.md` L355 ほか</sub>
 
 
 ## 6-15　★★ 戦闘突入 ── 『ここで灰になりなさい』 ★
@@ -1868,7 +1856,7 @@
 >
 > **戦闘開始。**
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L652 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L667 ほか</sub>
 
 
 ## 6-16　山田のセリフ（奥宮）
@@ -1892,7 +1880,7 @@
 > （引き戻そうとすると）
 > 「やめ……て。もうすぐ、だから。もうすぐ、ととの」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L203 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L203 ほか</sub>
 
 
 ## 6-17　山田の声（招きに落ちた仲間を引き戻す） ★
@@ -1909,7 +1897,7 @@
 >
 > 　——**一緒に入ろうって言ったの、おれだろ。**」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L225 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L225 ほか</sub>
 
 
 ## 6-18　教祖・阻止されたとき
@@ -1925,7 +1913,7 @@
 >
 > 「……三百十九年。……あと、何年だ」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L560 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L560 ほか</sub>
 
 
 ## 6-19　06:55　日が差す（阻止失敗）
@@ -1952,7 +1940,7 @@
 >
 > ぱん。
 
-<sub>出典：`01_Scenario_Flow/03_climax.md` L972 ほか</sub>
+<sub>出典：`scenario/03_chapters/05_climax.md` L990 ほか</sub>
 
 
 
@@ -2072,7 +2060,7 @@
 >
 > 遠くで、除雪車のエンジン音が聞こえ始めた。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L37 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L43 ほか</sub>
 
 
 ## 7-1b　　山田のセリフ（救出された場合）
@@ -2088,7 +2076,7 @@
 >
 > 「……初日の出、見たかったんだよな。おれ」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L219 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L219 ほか</sub>
 
 
 ## 7-2　② ビターエンド（山田が生存・侵食残存）
@@ -2137,7 +2125,7 @@
 >
 > 「ま、慣れるよ。……そういうもんでしょ、こういうのは」
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L152 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L161 ほか</sub>
 
 
 ## 7-3　② ビターエンド（山田がロストした場合）
@@ -2170,7 +2158,7 @@
 >
 > 元日の朝だ。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L201 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L210 ほか</sub>
 
 
 ## 7-3b　　山田のセリフ（発火の瞬間）
@@ -2186,7 +2174,7 @@
 >
 > 「**ととのった**」
 
-<sub>出典：`02_Data_and_Handouts/npcs_and_monsters.md` L213 ほか</sub>
+<sub>出典：`scenario/02_characters.md` L213 ほか</sub>
 
 
 ## 7-4　③ 犠牲エンド ── 宣言の直後 ★
@@ -2239,7 +2227,7 @@
 >
 > 日が、差した。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L249 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L261 ほか</sub>
 
 
 ## 7-5　③ 犠牲エンド ── その後（本人へ）
@@ -2286,7 +2274,7 @@
 >
 > 誰にも、何も、言えなかった。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L292 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L304 ほか</sub>
 
 
 ## 7-6　③ 犠牲エンド ── 残された探索者へ
@@ -2316,7 +2304,7 @@
 >
 > 君たちは、それを、四人ではなく三人で見た。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L329 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L341 ほか</sub>
 
 
 ## 7-6b　③ 犠牲エンド ── 余韻（三月）
@@ -2346,7 +2334,7 @@
 >
 > 触ると、温かかった。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L378 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L390 ほか</sub>
 
 
 ## 7-7　④ バッドエンド（阻止失敗・タイムアップ） ★
@@ -2414,7 +2402,7 @@
 >
 > 嬉しくて、たまらない。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L402 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L417 ほか</sub>
 
 
 ## 7-8　④ バッドエンドの生存者（魅入られ9点以下）
@@ -2444,7 +2432,7 @@
 >
 > それが正解だったのかどうか、たぶん一生わからない。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L478 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L493 ほか</sub>
 
 
 ## 7-9　個別結末：招かれた者
@@ -2485,7 +2473,7 @@
 >
 > 「——で、どうだった？　あのサウナ」
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L512 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L527 ほか</sub>
 
 
 ## 7-10　個別結末：見物客
@@ -2509,7 +2497,7 @@
 >
 > 知らないまま、見ていた。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L557 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L572 ほか</sub>
 
 
 ## 7-11　封印を砕いた場合の追記
@@ -2544,7 +2532,7 @@
 >
 > ただ、押さえも、もう無い。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L578 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L593 ほか</sub>
 
 
 ## 7-12　後日談（全エンディング共通・任意） ★
@@ -2574,7 +2562,7 @@
 >
 > 胸の中が、ほんの少し、熱くなった。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L614 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L629 ほか</sub>
 
 
 
@@ -2654,7 +2642,7 @@
 >
 > 一つも。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L687 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L705 ほか</sub>
 
 
 ## 8-2　エピローグ追加（犠牲エンドの場合）
@@ -2679,7 +2667,7 @@
 >
 > 初めて、心から嬉しそうな顔をした。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L767 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L785 ほか</sub>
 
 
 ## 8-3　エピローグ（阻止失敗時）
@@ -2731,7 +2719,7 @@
 > 数は、まだ増えていく。
 > 全国で、同じ朝を迎えた人々のぶんだけ。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L789 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L807 ほか</sub>
 
 
 ## 8-4　後日談への接続（任意）
@@ -2751,7 +2739,7 @@
 >
 > 愛想笑いをしない人だった。
 
-<sub>出典：`01_Scenario_Flow/04_ending.md` L839 ほか</sub>
+<sub>出典：`scenario/03_chapters/06_ending.md` L857 ほか</sub>
 
 
 ---

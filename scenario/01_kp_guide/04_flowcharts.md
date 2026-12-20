@@ -1,6 +1,6 @@
 # 04 フロー図（卓中に開く用）
 
-[← README](../README.md) | [← 地図ギミック](03_map_gimmick_guide.md)
+[← README](../00_overview.md) | [← 地図ギミック](03_map_gimmick_guide.md)
 
 **セッション中に手元で開いて、いまどこにいるかを確認するための図。**
 Mermaid記法なので、Notion・GitHub・Obsidianのいずれでもそのまま図として描画される。
@@ -328,4 +328,4 @@ flowchart LR
 
 ---
 
-[← 地図ギミック](03_map_gimmick_guide.md) | 次：[05 読み上げ台本](05_reading_script.md)
+[← 地図ギミック](03_map_gimmick_guide.md) | 次：[05 読み上げ台本](../../dist/reading_script.md)
