@@ -1272,7 +1272,7 @@
 >
 > **あと一時間二十五分。**
 
-<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L1089 ほか</sub>
+<sub>出典：`scenario/03_chapters/04_day3_jan01.md` L1095 ほか</sub>
 
 
 
