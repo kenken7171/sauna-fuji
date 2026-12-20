@@ -214,8 +214,12 @@ def build_pl_view():
     """PLに見せてよい部分だけを抽出する。
 
     対象は 00_overview.md / 03_chapters/ / 04_handouts/。
-    04_handouts/ はファイル丸ごとPL公開前提なので全文を入れる。
-    00_overview.md と 03_chapters/ は、見出し・引用ブロック・【配布：...】だけを拾う。
+    04_handouts/ と 00_overview.md はファイル丸ごとPL公開前提なので全文を入れる
+    （00_overview.md を抽出にかけると、表で書かれたスペック・推奨技能・注意書きが
+    まるごと落ちてPLに渡らなくなる）。
+    03_chapters/ は、見出し・引用ブロック・【配布：...】だけを拾う。
+    ただし KP用の情報表（`|` 行）と `- **得られる情報**：` 行は、
+    【配布：...】を含んでいても行ごとは出さない（調査結果の先出しになるため）。
     """
     out = ["# サウナ富士 ── プレイヤー用ビュー", "",
            "> **これは生成物です。** 編集は `scenario/` 側で行ってください。", "",
@@ -226,8 +230,9 @@ def build_pl_view():
         rel = os.path.relpath(f, ROOT)
         lines = io.open(f, encoding="utf-8").read().split("\n")
         out += ["", "<!-- %s -->" % rel, ""]
-        if "/04_handouts/" in rel.replace("\\", "/"):
-            out += lines                      # ハンドアウトは丸ごと公開
+        relposix = rel.replace("\\", "/")
+        if "/04_handouts/" in relposix or relposix == "scenario/00_overview.md":
+            out += lines                      # ハンドアウト・概要は丸ごと公開
             continue
         # 本編・概要のコードフェンスはKP用の図（進行管理フロー、作図の完成図など）
         # なので pl_view には出さない。PLに見せる現物は 04_handouts/ 側にある。
@@ -239,9 +244,15 @@ def build_pl_view():
                 continue
             if in_fence:
                 continue
-            keep = ln.startswith("#") or ln.startswith(">") or dist_re.search(ln)
-            if keep:
+            if ln.startswith("#") or ln.startswith(">"):
                 out.append(ln)
+                prev_blank = False
+                continue
+            hits = dist_re.findall(ln)
+            if hits and not (ln.lstrip().startswith("|")
+                             or ln.lstrip().startswith("- **得られる情報**：")):
+                # 行ごとではなく【配布：HO-xx】の表記だけを出す
+                out.append("　".join(hits))
                 prev_blank = False
             elif not prev_blank:
                 out.append("")
