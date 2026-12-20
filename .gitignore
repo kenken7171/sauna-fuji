@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+
+# 生成物は dist/ に集約する。読み上げ台本だけは卓で使うのでコミットする。
+dist/*
+!dist/reading_script.md
+
+# build_handouts.py の中間生成物
+scripts/handout_templates/

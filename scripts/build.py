@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""『サウナ富士』ビルド。scenario/ を編集したら必ず実行する。
+
+  1. 見出しアンカーの軽微なズレを自動修正（旧 fix_anchors.py）
+  2. 相対リンク・アンカー・表崩れ・キリル文字混入の検証（旧 check_links.py）
+  3. NGワード検査（meta/ng_words.txt が PL公開領域に出ていないか）
+  4. dist/pl_view.md を生成（PLに見せてよい部分だけ抽出）
+  5. dist/fulltext.md を生成（全ページ結合。旧 build_fulltext.py）
+  6. dist/reading_script.md を生成（scripts/build_reading_script.py を呼ぶ）
+
+配布用PNGは macOS 専用なので別実行：python3 scripts/build_handouts.py
+"""
+import collections
+import glob
+import io
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCEN = os.path.join(ROOT, "scenario")
+DIST = os.path.join(ROOT, "dist")
+META = os.path.join(ROOT, "meta")
+
+# PL公開領域（NGワード検査と pl_view.md の対象）
+PL_GLOBS = ["scenario/00_overview.md",
+            "scenario/03_chapters/*.md",
+            "scenario/04_handouts/*.md"]
+
+# dist/fulltext.md の結合順。ページを増やしたらここに足す。
+ORDER = [
+    ("scenario/00_overview.md", "概要（PL公開）"),
+    ("scenario/01_kp_guide/01_truth_and_timeline.md", "KP｜あらすじ・真相・タイムライン"),
+    ("scenario/01_kp_guide/02_system_miirare.md", "KP｜専用ルール【魅入られ度】"),
+    ("scenario/01_kp_guide/03_map_gimmick_guide.md", "KP｜地図ギミック解説"),
+    ("scenario/01_kp_guide/04_flowcharts.md", "KP｜フロー図"),
+    ("scenario/01_kp_guide/05_handout_guide.md", "KP｜ハンドアウト運用ガイド"),
+    ("scenario/02_characters.md", "KP｜NPC・エネミーデータ"),
+    ("scenario/03_chapters/01_intro.md", "第1章 導入"),
+    ("scenario/03_chapters/02_day1_dec30.md", "第2章 12月30日"),
+    ("scenario/03_chapters/03_day2_dec31.md", "第3章 12月31日"),
+    ("scenario/03_chapters/04_day3_jan01.md", "第4章 1月1日・探索"),
+    ("scenario/03_chapters/05_climax.md", "第5章 クライマックス"),
+    ("scenario/03_chapters/06_ending.md", "第6章 エンディング"),
+    ("scenario/04_handouts/HO-01_薪小屋の出荷伝票.md", "HO-01 薪小屋の出荷伝票"),
+    ("scenario/04_handouts/HO-02_水質成分分析表.md", "HO-02 水質成分分析表"),
+    ("scenario/04_handouts/HO-03_里宮の古文書.md", "HO-03 里宮の古文書「鎮火次第」"),
+    ("scenario/04_handouts/HO-04_広域マップ.md", "HO-04 広域マップ"),
+    ("scenario/04_handouts/HO-05_山田のスマホ.md", "HO-05 山田のスマホ"),
+    ("scenario/04_handouts/HO-06_初夢カード.md", "HO-06 初夢カード"),
+    ("scenario/04_handouts/HO-07_サウナ記録ノート.md", "HO-07 サウナ記録ノート"),
+    ("scenario/04_handouts/HO-08_郷土資料館.md", "HO-08 郷土資料館の展示と図録"),
+]
+
+
+def md_files():
+    return sorted(p for p in glob.glob(os.path.join(SCEN, "**", "*.md"), recursive=True))
+
+
+def pl_files():
+    out = []
+    for g in PL_GLOBS:
+        out += sorted(glob.glob(os.path.join(ROOT, g)))
+    return out
+
+
+def slug(h):
+    h = re.sub(r"[`*_~\[\]]", "", h.strip().lower())
+    kept = [c for c in h
+            if c.isalnum() or c in " -_" or unicodedata.category(c).startswith("M")]
+    return "".join(kept).strip().replace(" ", "-")
+
+
+def anchors_of(path):
+    text = io.open(path, encoding="utf-8").read()
+    seen, out = {}, []
+    for h in re.findall(r"^#{1,6}\s+(.*)$", text, re.M):
+        s = slug(h)
+        n = seen.get(s, 0)
+        out.append(s if n == 0 else "%s-%d" % (s, n))
+        seen[s] = n + 1
+    return out
+
+
+# ───────────────────────── 1. アンカーの自動修正 ─────────────────────────
+def fix_anchors():
+    files = md_files()
+    anchors = {os.path.normpath(f): anchors_of(f) for f in files}
+    fixed = 0
+    for f in files:
+        base = os.path.dirname(f)
+        text = original = io.open(f, encoding="utf-8").read()
+
+        def repl(m):
+            nonlocal fixed
+            target = m.group(1)
+            if target.startswith(("http", "mailto")):
+                return m.group(0)
+            path, _, frag = target.partition("#")
+            if not frag:
+                return m.group(0)
+            resolved = os.path.normpath(os.path.join(base, path)) if path else os.path.normpath(f)
+            cands = anchors.get(resolved, [])
+            if frag in cands:
+                return m.group(0)
+            flat = frag.replace("-", "")
+            hit = [c for c in cands if c.replace("-", "") == flat]
+            if len(hit) == 1:
+                fixed += 1
+                print("  %s: #%s -> #%s" % (os.path.relpath(f, ROOT), frag, hit[0]))
+                return "](%s#%s)" % (path, hit[0])
+            return m.group(0)
+
+        text = re.sub(r"\]\(([^)]+)\)", repl, text)
+        if text != original:
+            io.open(f, "w", encoding="utf-8").write(text)
+    print("アンカー自動修正: %d件" % fixed)
+
+
+# ───────────────────────── 2. リンク検証 ─────────────────────────
+def check_links():
+    files = md_files()
+    anchors = {os.path.normpath(f): anchors_of(f) for f in files}
+    problems, total = [], 0
+
+    for f in files:
+        base = os.path.dirname(f)
+        rel = os.path.relpath(f, ROOT)
+        text = io.open(f, encoding="utf-8").read()
+        for target in re.findall(r"\]\(([^)]+)\)", text):
+            if target.startswith(("http", "mailto", "#!")):
+                continue
+            path, _, frag = target.partition("#")
+            total += 1
+            resolved = os.path.normpath(os.path.join(base, path)) if path else os.path.normpath(f)
+            if path and not os.path.exists(resolved):
+                problems.append("BAD PATH     %s -> %s" % (rel, target))
+                continue
+            if frag and resolved.endswith(".md") and frag not in anchors.get(resolved, []):
+                problems.append("BAD ANCHOR   %s -> %s" % (rel, target))
+
+    for f in files:
+        text = io.open(f, encoding="utf-8").read()
+        rel = os.path.relpath(f, ROOT)
+        cyr = sorted({c for c in text if "Ѐ" <= c <= "ӿ"})
+        if cyr:
+            problems.append("CYRILLIC     %s -> %s" % (rel, "".join(cyr)))
+        in_fence, prev = False, ""
+        for i, ln in enumerate(text.split("\n"), 1):
+            if ln.lstrip().startswith("```"):
+                in_fence = not in_fence
+                prev = ln
+                continue
+            if not in_fence:
+                prev_is_row = prev.strip().startswith("|") and prev.rstrip().endswith("|")
+                if prev_is_row and ln.strip() and not ln.strip().startswith("|"):
+                    problems.append("TABLE BREAK  %s:%d （表セル内の改行）" % (rel, i))
+            prev = ln
+
+    for f in files:
+        text = io.open(f, encoding="utf-8").read()
+        rel = os.path.relpath(f, ROOT)
+        hs = re.findall(r"^#{1,2}\s+(.*)$", text, re.M)
+        dups = [h for h, c in collections.Counter(hs).items() if c > 1]
+        if f.endswith("06_ending.md"):
+            dups = [d for d in dups if d not in ("事後処理", "報酬")]
+        for d in dups:
+            problems.append("DUP HEADING  %s -> %s" % (rel, d))
+
+    print("内部リンク %d本 / 問題 %d件" % (total, len(problems)))
+    for p in problems:
+        print("  " + p)
+    return len(problems)
+
+
+# ───────────────────────── 3. NGワード検査 ─────────────────────────
+def check_ng_words():
+    """PLが実際に目にするもの（dist/pl_view.md）に対して検査する。
+
+    scenario/03_chapters/ の原本にはKP指示が同居しているので、原本を直接
+    検査すると常に大量に引っかかる。pl_view.md は見出し・引用ブロック・
+    【配布：...】だけを抜いたものなので、ここが本当の公開面になる。
+    """
+    path = os.path.join(META, "ng_words.txt")
+    view = os.path.join(DIST, "pl_view.md")
+    if not os.path.exists(path):
+        print("NGワード検査: meta/ng_words.txt が無いのでスキップ")
+        return 0
+    if not os.path.exists(view):
+        print("NGワード検査: dist/pl_view.md が無いのでスキップ")
+        return 0
+    words = [l.strip() for l in io.open(path, encoding="utf-8")
+             if l.strip() and not l.lstrip().startswith("#")]
+    hits = []
+    for i, ln in enumerate(io.open(view, encoding="utf-8"), 1):
+        for w in words:
+            if w in ln:
+                hits.append((w, i, ln.strip()[:90]))
+    print("NGワード検査: %d語 / dist/pl_view.md / 検出 %d件" % (len(words), len(hits)))
+    for w, n in collections.Counter(h[0] for h in hits).most_common():
+        print("  %-12s %3d件" % (w, n))
+    for h in hits[:40]:
+        print("    pl_view.md:%d  %s" % (h[1], h[2]))
+    if len(hits) > 40:
+        print("    …ほか %d件" % (len(hits) - 40))
+    return len(hits)
+
+
+# ───────────────────────── 4. dist/pl_view.md ─────────────────────────
+def build_pl_view():
+    """PLに見せてよい部分だけを抽出する。
+
+    対象は 00_overview.md / 03_chapters/ / 04_handouts/。
+    04_handouts/ はファイル丸ごとPL公開前提なので全文を入れる。
+    00_overview.md と 03_chapters/ は、見出し・引用ブロック・【配布：...】だけを拾う。
+    """
+    out = ["# サウナ富士 ── プレイヤー用ビュー", "",
+           "> **これは生成物です。** 編集は `scenario/` 側で行ってください。", "",
+           "KP専用の情報（真相・NPCデータ・専用ルール）は含まれていません。", "",
+           "---", ""]
+    dist_re = re.compile(r"\*\*【配布：[^】]+】\*\*")
+    for f in pl_files():
+        rel = os.path.relpath(f, ROOT)
+        lines = io.open(f, encoding="utf-8").read().split("\n")
+        out += ["", "<!-- %s -->" % rel, ""]
+        if "/04_handouts/" in rel.replace("\\", "/"):
+            out += lines                      # ハンドアウトは丸ごと公開
+            continue
+        in_fence = False
+        prev_blank = True
+        for ln in lines:
+            if ln.lstrip().startswith("```"):
+                in_fence = not in_fence
+                out.append(ln)
+                prev_blank = False
+                continue
+            if in_fence:
+                out.append(ln)
+                continue
+            keep = ln.startswith("#") or ln.startswith(">") or dist_re.search(ln)
+            if keep:
+                out.append(ln)
+                prev_blank = False
+            elif not prev_blank:
+                out.append("")
+                prev_blank = True
+    txt = "\n".join(out).rstrip("\n") + "\n"
+    txt = re.sub(r"\n{3,}", "\n\n", txt)
+    io.open(os.path.join(DIST, "pl_view.md"), "w", encoding="utf-8").write(txt)
+    print("生成: dist/pl_view.md (%d行)" % txt.count("\n"))
+
+
+# ───────────────────────── 5. dist/fulltext.md ─────────────────────────
+def build_fulltext():
+    known = {p for p, _ in ORDER}
+    actual = {os.path.relpath(p, ROOT).replace("\\", "/") for p in md_files()}
+    missing = sorted(actual - known)
+    if missing:
+        print("WARNING: ORDER に未登録のページがあります -> %s" % ", ".join(missing))
+    parts = ["# サウナ富士 ── 全文（生成物）", "",
+             "> `scripts/build.py` が生成しています。**直接編集しないでください。**", ""]
+    for rel, title in ORDER:
+        p = os.path.join(ROOT, rel)
+        if not os.path.exists(p):
+            print("WARNING: ORDER のページが見つかりません -> %s" % rel)
+            continue
+        parts += ["", "---", "", "# ■ %s" % title, "", "`%s`" % rel, ""]
+        parts.append(io.open(p, encoding="utf-8").read().rstrip("\n"))
+    txt = "\n".join(parts).rstrip("\n") + "\n"
+    io.open(os.path.join(DIST, "fulltext.md"), "w", encoding="utf-8").write(txt)
+    print("生成: dist/fulltext.md (%d ページ / %d行)" % (len(ORDER), txt.count("\n")))
+
+
+# ───────────────────────── 6. 読み上げ台本 ─────────────────────────
+def build_reading_script():
+    p = os.path.join(ROOT, "scripts", "build_reading_script.py")
+    if not os.path.exists(p):
+        print("読み上げ台本: スクリプトが無いのでスキップ")
+        return 0
+    r = subprocess.run([sys.executable, p], cwd=ROOT)
+    return r.returncode
+
+
+def main():
+    os.makedirs(DIST, exist_ok=True)
+    print("[1/6] アンカーの自動修正")
+    fix_anchors()
+    print("\n[2/6] リンク検証")
+    n_link = check_links()
+    print("\n[3/6] dist/pl_view.md")
+    build_pl_view()
+    print("\n[4/6] NGワード検査")
+    n_ng = check_ng_words()
+    print("\n[5/6] dist/fulltext.md")
+    build_fulltext()
+    print("\n[6/6] dist/reading_script.md")
+    build_reading_script()
+    print("\n完了")
+    if n_link:
+        print("※ リンクに %d 件の問題があります。直してから再実行してください。" % n_link)
+        return 1
+    if n_ng:
+        print("※ NGワードが %d 件あります。正当な出現なら meta/ng_words.txt から外してください。" % n_ng)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
