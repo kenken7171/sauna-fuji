@@ -268,9 +268,13 @@ def build_pl_view():
                 blocks[-1][2].append(ln)
                 continue
             hits = dist_re.findall(ln)
-            if hits and not (ln.lstrip().startswith("|")
-                             or ln.lstrip().startswith("- **得られる情報**：")):
-                # 行ごとではなく【配布：HO-xx】の表記だけを出す
+            if hits and not ln.lstrip().startswith("|"):
+                # 配布トリガーは「単独行」と、シーン冒頭の規約である
+                # `- **得られる情報**：` 行だけ。**行ごとではなく表記だけ**を出す。
+                # 表セル（`|`）は配布指示と他シーンへの相互参照が混在していて
+                # 区別できないため拾わない（拾うと 12/30 の章に
+                # HO-01/HO-05 の配布マーカーが現れ、約束#11 が崩れる）。
+                # → 配布する場所では必ず `- **得られる情報**：` 行に書くこと。
                 blocks[-1][2].append("　".join(hits))
 
         # (2) 自分か子孫にPL向けの中身がある見出しだけを残す
