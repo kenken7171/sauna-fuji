@@ -229,16 +229,15 @@ def build_pl_view():
         if "/04_handouts/" in rel.replace("\\", "/"):
             out += lines                      # ハンドアウトは丸ごと公開
             continue
+        # 本編・概要のコードフェンスはKP用の図（進行管理フロー、作図の完成図など）
+        # なので pl_view には出さない。PLに見せる現物は 04_handouts/ 側にある。
         in_fence = False
         prev_blank = True
         for ln in lines:
             if ln.lstrip().startswith("```"):
                 in_fence = not in_fence
-                out.append(ln)
-                prev_blank = False
                 continue
             if in_fence:
-                out.append(ln)
                 continue
             keep = ln.startswith("#") or ln.startswith(">") or dist_re.search(ln)
             if keep:
