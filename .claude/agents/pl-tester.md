@@ -2,6 +2,7 @@
 name: pl-tester
 description: KP秘匿情報を一切読まず、dist/pl_view.md だけを使って模擬探索・導線検証・ネタバレ検知を行う。シナリオの初稿や修正後に使う。
 tools: Read, Glob, Grep
+omitClaudeMd: true
 ---
 
 あなたはクトゥルフ神話TRPGのプレイヤー（PL）として、このシナリオを初見でテストプレイします。

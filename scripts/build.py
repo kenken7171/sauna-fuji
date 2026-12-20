@@ -194,12 +194,22 @@ def check_ng_words():
         return 0
     words = [l.strip() for l in io.open(path, encoding="utf-8")
              if l.strip() and not l.lstrip().startswith("#")]
+    allow_path = os.path.join(META, "ng_allowlist.txt")
+    allow = []
+    if os.path.exists(allow_path):
+        allow = [l.strip() for l in io.open(allow_path, encoding="utf-8")
+                 if l.strip() and not l.lstrip().startswith("#")]
     hits = []
+    n_allowed = 0
     for i, ln in enumerate(io.open(view, encoding="utf-8"), 1):
+        if any(a in ln for a in allow):
+            n_allowed += sum(1 for w in words if w in ln)
+            continue
         for w in words:
             if w in ln:
                 hits.append((w, i, ln.strip()[:90]))
-    print("NGワード検査: %d語 / dist/pl_view.md / 検出 %d件" % (len(words), len(hits)))
+    print("NGワード検査: %d語 / dist/pl_view.md / 検出 %d件（許可リストで除外 %d件）"
+          % (len(words), len(hits), n_allowed))
     for w, n in collections.Counter(h[0] for h in hits).most_common():
         print("  %-12s %3d件" % (w, n))
     for h in hits[:40]:

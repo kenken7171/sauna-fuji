@@ -279,7 +279,6 @@ def ho03_text():
 .key{font-weight:700;background:linear-gradient(90deg,rgba(255,228,150,.55),rgba(255,228,150,.55))}
 .sm{font-size:16px;color:#5d4f3a}
 .ind{margin-top:1.6em}
-.mark{color:#8a3524;font-weight:700}
 """ % MINCHO
     cols = [
       '<p class="t">鎮　火　次　第</p>',
@@ -288,10 +287,10 @@ def ho03_text():
       '<p class="sm">　　火の座　南に在り。地より火を起こす処。<br>'
       '　　水の座　東北に在り。地より水を出す処。<br>'
       '　　霊の座　西北に在り。山の骨の露るる処。</p>',
-      '<p><span class="mark">★</span>一、三方の座、互いに引き合ひて釣り合ふ。<br>'
+      '<p>一、三方の座、互いに引き合ひて釣り合ふ。<br>'
       '　　<span class="key">その釣り合ひの要こそ、この山の頂なり。</span><br>'
       '　　頂は三方の座の真中に在りて、三方を押さゆ。</p>',
-      '<p><span class="mark">★</span>一、要の在処、左の如くして定まる。<br>'
+      '<p>一、要の在処、左の如くして定まる。<br>'
       '　　二つの座を結び、その真中を取る。<br>'
       '　　真中より、向かひの座へ至る道を三つに分かつ。<br>'
       '　　真中より一つめの処、これ要なり。</p>',
@@ -302,7 +301,7 @@ def ho03_text():
       '　　<span class="sm">何者なるかは知れず。問ふ者もなし。</span></p>',
       '<p>一、三方の釣り合ひ崩るれば、要の押さへも緩む。<br>'
       '　　山鳴りはこれによると、里の者は申し伝ふ。</p>',
-      '<p><span class="mark">◆</span>一、この釣り合ひ、駿河甲斐の十里ばかりに及びしに過ぎず。<br>'
+      '<p>一、この釣り合ひ、駿河甲斐の十里ばかりに及びしに過ぎず。<br>'
       '　　ゆえに山鳴りに止まれり。<br>'
       '　　<span class="key">もし国中に及ばば、山鳴りに止まらずと申す。</span></p>',
       '<p>一、初夢の縁起、一に富士、二に鷹、三に茄子と申すは<br>'
@@ -312,7 +311,7 @@ def ho03_text():
       '　茄子　捧げものなり。熟したるを選び、火を納めて土に返す。<br>'
       '　　　　熟さぬものを選ぶべからず。</p>',
       '<p>　　この順に唱ふれば釣り合ひ崩れ、<br>　　<span class="key">戻しには、器を下ろし水を注ぐべしと申す。</span></p>',
-      '<p><span class="mark">★</span>一、霊の座、山の向かうに在り。里の宮は仮の宿なり。<br>'
+      '<p>一、霊の座、山の向かうに在り。里の宮は仮の宿なり。<br>'
       '　　<span class="key">その在処、図にすべからず。書にすべからず。</span><br>'
       '　　知る者、三人を超えてはならぬ。</p>',
       '<p>一、向後のため、霊の座を禁足と為す。<br>'
@@ -527,20 +526,20 @@ body{background:#5c5a52;padding:30px;display:flex;gap:0}
   <div class="hole" style="bottom:70px"></div>
   <div class="hand">
     <div class="blk"><div class="d">12/27（日）　入館</div>
-      <div class="l1">1セット。水がうまい。こんな水、初めて。<br>薪の匂いもいい。長めにとって正解だった。</div></div>
+      <div class="l1">1セット目。水がうまい。こんな水、初めて。<br>薪の匂いもいい。長めにとって正解だった。</div></div>
     <div class="blk"><div class="d">12/28（月）</div>
-      <div class="l1">4セット。<br>外気浴で山がよく見える。近い。<br>ここの水、持って帰れないか聞いてみる。</div></div>
+      <div class="l1">4セット目。<br>外気浴で山がよく見える。近い。<br>ここの水、持って帰れないか聞いてみる。</div></div>
     <div class="blk"><div class="d">12/29（火）</div>
-      <div class="l1">7セット。<br>山が近い。さっきより近い気がする。<br>妻に電話したが、特に話すことがなかった。切った。</div></div>
+      <div class="l1">7セット目。<br>山が近い。さっきより近い気がする。<br>妻に電話したが、特に話すことがなかった。切った。</div></div>
   </div>
 </div>
 <div class="pg r">
   <div class="wave"></div>
   <div class="hand">
     <div class="blk"><div class="d">12/30（水）</div>
-      <div class="l1">9セット。<br>隣の棟に若い子らが来た。うるさい。<br>でも、わかる子はわかるんだろうな。</div></div>
+      <div class="l1">9セット目。<br>隣の棟に若い子らが来た。うるさい。<br>でも、わかる子はわかるんだろうな。</div></div>
     <div class="blk"><div class="d">12/31（木）</div>
-      <div class="l1">13セット。<br>寒くない。雪の上に立ってみた。平気だった。<br>呼ばれてる気がする。たぶん合ってる。</div></div>
+      <div class="l1">13セット目。<br>寒くない。雪の上に立ってみた。平気だった。<br>呼ばれてる気がする。たぶん合ってる。</div></div>
     <div class="blk">
       <hr class="dash">
       <div class="big">17セット目。</div>
@@ -672,7 +671,7 @@ body{background:#4a4740;padding:32px;display:flex;gap:0}
       <div class="addr">地名は現在も残り、<br><b>山梨県南都留郡忍野村 清水ヶ窪</b> 一帯がこれにあたります。</div></div>
 
     <div class="item"><div class="t">■ 霊の座 ── 所在不明</div>
-      山の西北、樹海の奥にあったと記録されますが、参道は近世のうちに失われ、
+      山の北西麓、樹海の奥にあったと記録されますが、参道は近世のうちに失われ、
       <span class="hl">明治期の神社合祀により社格を失って廃社</span>となりました。
       <div class="none">以後、所在を記した資料は確認されておらず、<br>
       <b>現行の地形図にも記載がありません。</b></div>
