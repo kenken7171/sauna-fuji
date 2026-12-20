@@ -414,7 +414,7 @@
 > 「湖の方のコテージですか。……ああ。……気をつけてね」
 > （それ以上は言わない。訊き返しても「いや、寒いですからね」と笑う）
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L200 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L202 ほか</sub>
 
 
 ## 2-4　樹海に寄った場合
@@ -443,7 +443,7 @@
 >
 > その手前の空を、鳥が一羽——いや、二羽、横切った。
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L242 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L244 ほか</sub>
 
 
 ## 2-5　★ 夕方 ── 降雪開始と山田の高熱 ★
@@ -471,7 +471,7 @@
 >
 > 合っている。
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L273 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L275 ほか</sub>
 
 
 ## 2-6　大晦日の夜 ★
@@ -498,7 +498,7 @@
 >
 > ——**逆向きに。**
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L329 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L331 ほか</sub>
 
 
 ## 2-7　管理人・12分計について
@@ -540,7 +540,7 @@
 >
 > 「使ってみて。絶対いいから」
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L384 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L386 ほか</sub>
 
 
 ## 2-9　山田のセリフ（二日目・大晦日） ★
@@ -603,7 +603,6 @@
 > 「入ろうよ。……入らないの？
 > 　……そっか」
 >
-> （この寂しそうな顔が、エンディングで効く）
 
 <sub>出典：`scenario/02_characters.md` L127 ほか</sub>
 
@@ -636,7 +635,7 @@
 >
 > 「……おれは起きてる。寝ないから、たぶん」
 
-<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L436 ほか</sub>
+<sub>出典：`('scenario/03_chapters/02_day1_dec30.md', 'scenario/03_chapters/03_day2_dec31.md', 'scenario/03_chapters/04_day3_jan01.md', 'scenario/03_chapters/01_intro.md')` L437 ほか</sub>
 
 
 
