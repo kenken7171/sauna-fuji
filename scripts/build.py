@@ -194,12 +194,22 @@ def check_ng_words():
         return 0
     words = [l.strip() for l in io.open(path, encoding="utf-8")
              if l.strip() and not l.lstrip().startswith("#")]
+    allow_path = os.path.join(META, "ng_allowlist.txt")
+    allow = []
+    if os.path.exists(allow_path):
+        allow = [l.strip() for l in io.open(allow_path, encoding="utf-8")
+                 if l.strip() and not l.lstrip().startswith("#")]
     hits = []
+    n_allowed = 0
     for i, ln in enumerate(io.open(view, encoding="utf-8"), 1):
+        if any(a in ln for a in allow):
+            n_allowed += sum(1 for w in words if w in ln)
+            continue
         for w in words:
             if w in ln:
                 hits.append((w, i, ln.strip()[:90]))
-    print("NGワード検査: %d語 / dist/pl_view.md / 検出 %d件" % (len(words), len(hits)))
+    print("NGワード検査: %d語 / dist/pl_view.md / 検出 %d件（許可リストで除外 %d件）"
+          % (len(words), len(hits), n_allowed))
     for w, n in collections.Counter(h[0] for h in hits).most_common():
         print("  %-12s %3d件" % (w, n))
     for h in hits[:40]:
@@ -214,42 +224,103 @@ def build_pl_view():
     """PLに見せてよい部分だけを抽出する。
 
     対象は 00_overview.md / 03_chapters/ / 04_handouts/。
-    04_handouts/ はファイル丸ごとPL公開前提なので全文を入れる。
-    00_overview.md と 03_chapters/ は、見出し・引用ブロック・【配布：...】だけを拾う。
+    04_handouts/ と 00_overview.md はファイル丸ごとPL公開前提なので全文を入れる
+    （00_overview.md を抽出にかけると、表で書かれたスペック・推奨技能・注意書きが
+    まるごと落ちてPLに渡らなくなる）。
+    03_chapters/ は、見出し・引用ブロック・【配布：...】だけを拾う。
+    ただし KP用の情報表（`|` 行）と `- **得られる情報**：` 行は、
+    【配布：...】を含んでいても行ごとは出さない（調査結果の先出しになるため）。
+
+    さらに、**配下にPL向けの中身が一つも無い見出しは見出しごと落とす。**
+    中身がKP情報だけの節は、見出しの文言そのものがネタバレになりうるため
+    （`#### なぜ全部渡してよいのか（KPへ）` のような形で漏れていた）。
     """
     out = ["# サウナ富士 ── プレイヤー用ビュー", "",
            "> **これは生成物です。** 編集は `scenario/` 側で行ってください。", "",
            "KP専用の情報（真相・NPCデータ・専用ルール）は含まれていません。", "",
            "---", ""]
     dist_re = re.compile(r"\*\*【配布：[^】]+】\*\*")
+    n_dropped = 0
     for f in pl_files():
         rel = os.path.relpath(f, ROOT)
         lines = io.open(f, encoding="utf-8").read().split("\n")
         out += ["", "<!-- %s -->" % rel, ""]
-        if "/04_handouts/" in rel.replace("\\", "/"):
-            out += lines                      # ハンドアウトは丸ごと公開
+        relposix = rel.replace("\\", "/")
+        if "/04_handouts/" in relposix or relposix == "scenario/00_overview.md":
+            out += lines                      # ハンドアウト・概要は丸ごと公開
             continue
-        # 本編・概要のコードフェンスはKP用の図（進行管理フロー、作図の完成図など）
-        # なので pl_view には出さない。PLに見せる現物は 04_handouts/ 側にある。
+
+        # (1) 見出しごとのブロックに割る。本編のコードフェンスはKP用の図
+        #     （進行管理フロー、作図の完成図など）なので中身から外す。
+        blocks = [[0, None, []]]              # [見出しレベル, 見出し行, PL向けの行]
         in_fence = False
-        prev_blank = True
         for ln in lines:
             if ln.lstrip().startswith("```"):
                 in_fence = not in_fence
                 continue
             if in_fence:
                 continue
-            keep = ln.startswith("#") or ln.startswith(">") or dist_re.search(ln)
-            if keep:
-                out.append(ln)
-                prev_blank = False
-            elif not prev_blank:
-                out.append("")
-                prev_blank = True
+            m = re.match(r"(#{1,6})\s", ln)
+            if m:
+                blocks.append([len(m.group(1)), ln, []])
+                continue
+            if ln.startswith(">"):
+                blocks[-1][2].append(ln)
+                continue
+            hits = dist_re.findall(ln)
+            if hits and not ln.lstrip().startswith("|"):
+                # 配布トリガーは「単独行」と、シーン冒頭の規約である
+                # `- **得られる情報**：` 行だけ。**行ごとではなく表記だけ**を出す。
+                # 表セル（`|`）は配布指示と他シーンへの相互参照が混在していて
+                # 区別できないため拾わない（拾うと 12/30 の章に
+                # HO-01/HO-05 の配布マーカーが現れ、約束#11 が崩れる）。
+                # → 配布する場所では必ず `- **得られる情報**：` 行に書くこと。
+                blocks[-1][2].append("　".join(hits))
+
+        # (2) 自分か子孫にPL向けの中身がある見出しだけを残す
+        keep = [bool(b[2]) for b in blocks]
+        for i in range(len(blocks) - 1, -1, -1):
+            if keep[i]:
+                continue
+            lvl = blocks[i][0]
+            for j in range(i + 1, len(blocks)):
+                if blocks[j][0] <= lvl:
+                    break
+                if keep[j]:
+                    keep[i] = True
+                    break
+
+        for i, (lvl, head, body) in enumerate(blocks):
+            if head is None:
+                out += body
+                continue
+            if not keep[i]:
+                n_dropped += 1
+                continue
+            out.append(head)
+            out += body
+            out.append("")
     txt = "\n".join(out).rstrip("\n") + "\n"
     txt = re.sub(r"\n{3,}", "\n\n", txt)
     io.open(os.path.join(DIST, "pl_view.md"), "w", encoding="utf-8").write(txt)
-    print("生成: dist/pl_view.md (%d行)" % txt.count("\n"))
+    print("生成: dist/pl_view.md (%d行 / 中身がKP情報のみの見出しを %d 件除外)"
+          % (txt.count("\n"), n_dropped))
+
+
+def check_overview_kp_notes():
+    """00_overview.md は丸ごとPL公開面なので ※KP情報 行があってはいけない。"""
+    p = os.path.join(SCEN, "00_overview.md")
+    bad = [(i, ln.strip()[:80])
+           for i, ln in enumerate(io.open(p, encoding="utf-8"), 1)
+           if ln.lstrip().startswith("※KP情報")]
+    if bad:
+        print("※KP情報 検査: scenario/00_overview.md に %d 件" % len(bad))
+        for i, ln in bad:
+            print("    00_overview.md:%d  %s" % (i, ln))
+        print("  → 00_overview.md は丸ごとPLに渡る。01_kp_guide/ へ移すこと。")
+    else:
+        print("※KP情報 検査: scenario/00_overview.md / 検出 0件")
+    return len(bad)
 
 
 # ───────────────────────── 5. dist/fulltext.md ─────────────────────────
@@ -293,6 +364,7 @@ def main():
     build_pl_view()
     print("\n[4/6] NGワード検査")
     n_ng = check_ng_words()
+    n_kp = check_overview_kp_notes()
     print("\n[5/6] dist/fulltext.md")
     build_fulltext()
     print("\n[6/6] dist/reading_script.md")
@@ -303,6 +375,9 @@ def main():
         return 1
     if n_ng:
         print("※ NGワードが %d 件あります。正当な出現なら meta/ng_words.txt から外してください。" % n_ng)
+    if n_kp:
+        print("※ 00_overview.md に ※KP情報 が %d 件あります。直してから再実行してください。" % n_kp)
+        return 1
     return 0
 
 
