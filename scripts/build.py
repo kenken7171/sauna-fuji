@@ -4,7 +4,7 @@
 
   1. 見出しアンカーの軽微なズレを自動修正（旧 fix_anchors.py）
   2. 相対リンク・アンカー・表崩れ・キリル文字混入の検証（旧 check_links.py）
-  3. NGワード検査（meta/ng_words.txt が PL公開領域に出ていないか）
+  3. 検査（※KP情報の混入／NGワード／時刻の軸／HOとPNGテンプレートの同期）
   4. dist/pl_view.md を生成（PLに見せてよい部分だけ抽出）
   5. dist/fulltext.md を生成（全ページ結合。旧 build_fulltext.py）
   6. dist/reading_script.md を生成（scripts/build_reading_script.py を呼ぶ）
@@ -323,6 +323,122 @@ def check_overview_kp_notes():
     return len(bad)
 
 
+# ──────────────── 4-b. 再発防止チェック（警告止まり＋1件は失敗） ────────────────
+def check_time_axis():
+    """時刻の表の列見出しに、作中／卓上の軸が書かれているかを見る（警告止まり）。
+
+    作中の時計と卓上の実時間は別の軸である。混ぜると進行が破綻する
+    （過去に、作中の到達時刻に卓上の所要分を足してタイムリミットを取り違えた）。
+    """
+    hits = []
+    sep = re.compile(r"^\s*\|[\s:|-]+\|\s*$")
+    for f in md_files():
+        rel = os.path.relpath(f, ROOT)
+        lines = io.open(f, encoding="utf-8").read().split("\n")
+        for i, ln in enumerate(lines, 1):
+            if not ln.lstrip().startswith("|"):
+                continue
+            # 直後が区切り行の「見出し行」だけを見る（ラベルセルは対象外）
+            if i >= len(lines) or not sep.match(lines[i]):
+                continue
+            cells = [c.strip().strip("*") for c in ln.strip().strip("|").split("|")]
+            if not any(c in ("時刻", "所要") for c in cells):
+                continue
+            if "作中" in ln or "卓上" in ln:
+                continue
+            hits.append((rel, i, ln.strip()[:80]))
+    print("時刻軸の検査: 軸の書かれていない列見出し %d 件" % len(hits))
+    for rel, i, ln in hits:
+        print("    %s:%d  %s" % (rel, i, ln))
+    if hits:
+        print("  → 「| 作中の時刻 | … | 卓上の所要 |」のように軸を書くこと。")
+    return len(hits)
+
+
+# 「数字＋単位」と「2桁以上の数字列（カンマ可）」を拾う
+_UNITS = ("セット", "本", "回目", "回", "枚", "名", "人", "日", "分", "時間",
+          "km", "m", "t", "束", "箱", "度", "℃", "円", "年", "月", "ページ")
+_NUM_UNIT = re.compile(r"([0-9０-９][0-9０-９,，\.]*)\s*(?:%s)" % "|".join(_UNITS))
+_NUM_LONG = re.compile(r"[0-9０-９][0-9０-９,，]{1,}")
+_Z2H = {ord(c): ord(h) for c, h in zip("０１２３４５６７８９，", "0123456789,")}
+
+
+def check_handout_sync():
+    """04_handouts/ のコードフェンス内の数字が build_handouts.py にもあるか（警告止まり）。
+
+    Markdown が SSOT だが、PNGテンプレートとは手で同期させている。
+    数字のズレは卓で直接効くので、片方向（MD → build_handouts.py）だけ見る。
+    文章の言い回しの差は検出しない。
+    """
+    tpl = os.path.join(ROOT, "scripts", "build_handouts.py")
+    if not os.path.exists(tpl):
+        return 0                      # PNGを作らないリポジトリでは静かにスキップ
+    tpl_text = io.open(tpl, encoding="utf-8").read().translate(_Z2H)
+    tpl_norm = tpl_text + "\n" + tpl_text.replace(",", "")
+    hits = []
+    for f in sorted(glob.glob(os.path.join(SCEN, "04_handouts", "HO-*.md"))):
+        rel = os.path.relpath(f, ROOT)
+        in_fence = False
+        for i, ln in enumerate(io.open(f, encoding="utf-8"), 1):
+            if ln.lstrip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if not in_fence:
+                continue
+            toks = set(_NUM_UNIT.findall(ln)) | set(_NUM_LONG.findall(ln))
+            for tok in toks:
+                # 書式差（空白・全角）で誤検出しないよう数字だけで照合する
+                norm = tok.strip().translate(_Z2H)
+                if not norm:
+                    continue
+                plain = norm.replace(",", "")
+                if norm in tpl_norm or plain in tpl_norm:
+                    continue
+                hits.append((rel, i, "%s（%s）" % (ln.strip()[:40], norm)))
+    print("HO同期の検査: build_handouts.py に無い数字 %d 件" % len(hits))
+    for rel, i, tok in hits[:30]:
+        print("    %s:%d  %s" % (rel, i, tok))
+    if len(hits) > 30:
+        print("    …ほか %d 件" % (len(hits) - 30))
+    if hits:
+        print("  → Markdown が正。テンプレート側を直して build_handouts.py を再実行すること。")
+    return len(hits)
+
+
+_HO_MARKS = ("★", "↑", "←", "（KP")
+_HO_HINT = re.compile(r"＝.*ヒント")
+
+
+def check_handout_kp_notes():
+    """04_handouts/ は丸ごとPL公開。KP注記の混入を見る。
+
+    ※KP情報 は**失敗**。コードフェンス内の答えを指す印は**警告**。
+    """
+    bad, warn = [], []
+    for f in sorted(glob.glob(os.path.join(SCEN, "04_handouts", "*.md"))):
+        rel = os.path.relpath(f, ROOT)
+        in_fence = False
+        for i, ln in enumerate(io.open(f, encoding="utf-8"), 1):
+            if ln.lstrip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if ln.lstrip().startswith("※KP情報"):
+                bad.append((rel, i, ln.strip()[:80]))
+                continue
+            if in_fence and (any(m in ln for m in _HO_MARKS) or _HO_HINT.search(ln)):
+                warn.append((rel, i, ln.strip()[:80]))
+    print("HO注記の検査: ※KP情報 %d 件 / 答えを指す印 %d 件" % (len(bad), len(warn)))
+    for rel, i, ln in bad:
+        print("    [失敗] %s:%d  %s" % (rel, i, ln))
+    for rel, i, ln in warn[:20]:
+        print("    [警告] %s:%d  %s" % (rel, i, ln))
+    if len(warn) > 20:
+        print("    …ほか %d 件" % (len(warn) - 20))
+    if bad:
+        print("  → 04_handouts/ は丸ごとPLに渡る。運用メモは 01_kp_guide/ へ移すこと。")
+    return len(bad)
+
+
 # ───────────────────────── 5. dist/fulltext.md ─────────────────────────
 def build_fulltext():
     known = {p for p, _ in ORDER}
@@ -362,9 +478,12 @@ def main():
     n_link = check_links()
     print("\n[3/6] dist/pl_view.md")
     build_pl_view()
-    print("\n[4/6] NGワード検査")
+    print("\n[4/6] 検査")
     n_ng = check_ng_words()
     n_kp = check_overview_kp_notes()
+    n_ho_kp = check_handout_kp_notes()
+    n_axis = check_time_axis()
+    n_sync = check_handout_sync()
     print("\n[5/6] dist/fulltext.md")
     build_fulltext()
     print("\n[6/6] dist/reading_script.md")
@@ -378,6 +497,11 @@ def main():
     if n_kp:
         print("※ 00_overview.md に ※KP情報 が %d 件あります。直してから再実行してください。" % n_kp)
         return 1
+    if n_ho_kp:
+        print("※ 04_handouts/ に ※KP情報 が %d 件あります。直してから再実行してください。" % n_ho_kp)
+        return 1
+    if n_axis or n_sync:
+        print("※ 警告：時刻軸 %d 件 / HO同期 %d 件（ビルドは通っています）" % (n_axis, n_sync))
     return 0
 
 
