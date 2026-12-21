@@ -53,9 +53,12 @@ python3 scripts/build.py
 
 1. 見出しアンカーの軽微なズレを自動修正
 2. 相対リンクとアンカーを検証（問題があれば**止まる**）
-3. NGワード検査（`meta/ng_words.txt` が PL公開領域に出ていないか）
-4. `dist/pl_view.md` / `dist/fulltext.md` を再生成
-5. 読み上げ台本 `dist/reading_script.md` を再生成
+3. `dist/pl_view.md` を生成（PLに見せてよい部分だけ抽出）
+4. NGワード検査（`meta/ng_words.txt` が `dist/pl_view.md` に出ていないか。
+   例外は `meta/ng_allowlist.txt`）＋ **`※KP情報：` 検査**
+   （`scenario/00_overview.md` は丸ごとPLに渡るので、1件でも**止まる**）
+5. `dist/fulltext.md` を生成（全ページ結合）
+6. 読み上げ台本 `dist/reading_script.md` を再生成
 
 **`dist/` は生成物。直接編集しない。** 編集は `scenario/` 側だけで行う。
 ユーザーに変更を報告する前にビルドを通すこと。
